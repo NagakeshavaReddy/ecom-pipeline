@@ -1,34 +1,32 @@
 # E-Commerce Synthetic Data Project
 
-A comprehensive Python project for generating synthetic e-commerce data, ingesting it into SQLite, and performing complex SQL queries. This project demonstrates data generation, database management, and SQL join operations on a realistic e-commerce dataset.
+Generate synthetic e-commerce data, ingest into SQLite, and query with SQL.
 
-## 📋 Table of Contents
+## Installation
 
-- [Overview](#overview)
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Database Schema](#database-schema)
-- [SQL Queries](#sql-queries)
-- [File Descriptions](#file-descriptions)
+pip install faker pandas## Usage
 
-## 🎯 Overview
+1. **Generate CSV files:**
+   python e-com_pythoncode.py
+      Creates 5 CSV files in `data/` folder (1000 users, 200 products, 5000 orders, 8000 order items, 5000 payments)
 
-This project creates a complete synthetic e-commerce dataset with realistic relationships and referential integrity. It includes:
+2. **Ingest into SQLite:**
+   python ingest_to_sqlite.py
+      Creates `ecom.db` with all tables and foreign key constraints
 
-- **Data Generation**: Creates 5 CSV files with synthetic e-commerce data using Faker
-- **Database Ingestion**: Loads CSV data into SQLite with proper schema and foreign key constraints
-- **SQL Analysis**: Complex join queries to analyze the data
+3. **Query the database:**
+ 
+   sqlite3 ecom.db < join_query.sql
+   ## Files
 
-## ✨ Features
+- `e-com_pythoncode.py` - Generates synthetic CSV data
+- `ingest_to_sqlite.py` - Loads CSV into SQLite database
+- `join_query.sql` - Example SQL join query
+- `data/` - Generated CSV files
+- `ecom.db` - SQLite database
 
-- ✅ Generates realistic synthetic e-commerce data (users, products, orders, order items, payments)
-- ✅ Maintains referential integrity across all relationships
-- ✅ Creates SQLite database with proper schema and foreign keys
-- ✅ Efficient bulk data insertion using pandas
-- ✅ Ready-to-use SQL queries for data analysis
-- ✅ Modular, clean, and well-documented code
 
-## 📁 Project Structure
+
+
+- `users` → `orders` → `order_items` → `products`
+- `orders` → `payments`
