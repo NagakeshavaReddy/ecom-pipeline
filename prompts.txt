@@ -1,0 +1,75 @@
+1.Prompt: Push Code to GitHub
+I want to push this project to GitHub using Cursor.
+
+1. Initialize a git repository in this folder
+2. Create a `.gitignore` file suitable for Python + SQLite projects
+3. Stage all files and make an initial commit
+4. Create a new GitHub repo named "ecom-synthetic-data-project"
+5. Push the local repo to the GitHub repo
+6. If SSH keys are not set up, guide me to set them.
+
+Give me exact step-by-step terminal commands and instructions.
+
+2.Write a Prompt to Generate Synthetic E-Commerce Data (5 CSV Files)
+Generate Python code that creates 5 synthetic e-commerce CSV files with realistic schema and relationships. 
+The files should be:
+
+1. users.csv
+   - user_id, name, email, signup_date, country
+
+2. products.csv
+   - product_id, product_name, category, price
+
+3. orders.csv
+   - order_id, user_id, order_date, total_amount
+
+4. order_items.csv
+   - order_item_id, order_id, product_id, quantity, line_total
+
+5. payments.csv
+   - payment_id, order_id, payment_method, payment_status, payment_date
+
+Requirements:
+- Use Python + Faker
+- Ensure referential integrity (user_ids match, order_ids match, product_ids match)
+- Generate around *1000 users*, *200 products*, *5000 orders*, *8000 order_items*, *5000 payments*
+- Save everything as CSV files inside a folder called `data/`
+- Code must be modular, clean, and runnable inside Cursor IDE
+
+3.Prompt to Ingest the CSV Files into SQLite
+Write Python code to ingest all 5 CSV files in the folder `data/` into a SQLite database named `ecom.db`.
+
+Requirements:
+- Use sqlite3 + pandas
+- Create tables: users, products, orders, order_items, payments
+- Use correct column types (INTEGER, TEXT, REAL, DATE)
+- Enforce foreign keys:
+    users(user_id) → orders(user_id)
+    orders(order_id) → order_items(order_id)
+    products(product_id) → order_items(product_id)
+    orders(order_id) → payments(order_id)
+- Insert data efficiently using pandas `.to_sql()`
+- Print row counts after ingestion
+
+4.Prompt to Generate a SQL Join Query
+Write an SQL query on the SQLite database ecom.db that joins:
+
+- users
+- orders
+- order_items
+- products
+- payments
+
+The query should produce a denormalized output:
+
+Columns needed:
+user_id, name, email, order_id, order_date,
+product_name, category, quantity, line_total,
+payment_method, payment_status, payment_date
+
+Additional requirements:
+- Join all tables using primary/foreign keys
+- Filter only successful payments
+- Order results by order_date DESC and user_id ASC
+- Include LIMIT 50 at the end
+
